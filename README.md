@@ -13,6 +13,15 @@
 
 ---
 
+## 3D Structural Showcase
+
+| Full 180-Chain 60-mer Nanoparticle (`45.51 nm`, `dZ = 18 Å, dTheta = 30°`) | Double-Anchored AF3 C3 Tripod (`V5_1_s5`, `ipTM=0.80`) vs *Cell* 2019 Ctrl (`V3`, `ipTM=0.71`) |
+| :---: | :---: |
+| ![60-mer Nanoparticle Cover](figures/chimerax_60mer_cover.png) | ![AI Tripod vs Broken Control](figures/chimerax_v5_vs_v3_tripod.png) |
+| *20× hMPV Pre-F trimers (blue), 20× I53-50A (teal), 12× I53-50B (silver); 60/60 full-Fab accessible* | *Discrete AlphaFold pLDDT coloring: AI Tripod shows 0 yellow/0 orange intact C3 convergence vs 2+1 trimer rupture (`68.4 Å`) in V3* |
+
+---
+
 ## Executive Summary & Key Engineering Wins
 
 1. **Phase 1–2 | Icosahedral 60-mer Geometry & Lymph-Node Size Optimization (`132` Poses)**:
@@ -91,7 +100,9 @@ hMPV-PreF-I53-50-Nanoparticle-Vaccine/
 ├── LICENSE
 ├── figures/
 │   ├── hmpv_i53_50_pipeline_summary.png       # 4-panel Phase 2-5 publication summary (300 DPI)
-│   └── phase5_gcn4_af3_showdown.png           # 3-panel Phase 5 fine-grained AF3 audit (300 DPI)
+│   ├── phase5_gcn4_af3_showdown.png           # 3-panel Phase 5 fine-grained AF3 audit (300 DPI)
+│   ├── chimerax_60mer_cover.png               # ChimeraX 6 Å smooth 180-chain 60-mer cover render
+│   └── chimerax_v5_vs_v3_tripod.png           # ChimeraX side-by-side AI Tripod vs Cell 2019 Ctrl
 ├── results/
 │   ├── i53_50_geometry.json                   # Phase 1 icosahedral cage metrics
 │   ├── phase2_grid_scan.csv                   # 132-pose (dZ, dTheta) 60-mer grid scan
@@ -117,22 +128,18 @@ hMPV-PreF-I53-50-Nanoparticle-Vaccine/
 
 ## ChimeraX 3D Visualization Quickstart
 
-Open `structures/hMPV_PreF_I53_50_60mer_optimal.cif.gz` directly in **UCSF ChimeraX** (no unzip needed) and run:
+Unzip and open `structures/hMPV_PreF_I53_50_60mer_optimal.cif.gz` in **UCSF ChimeraX** (use an ASCII-only folder path on Windows) and run:
 
 ```text
-set bgColor white; lighting soft; graphics silhouettes true width 1.5
-hide atoms; cartoon; style cartoon
-color #1/A,B,C,G,H,I,M,N,O,S,T,U #2B6CB0
-surface #1 enclose #1 resolution 6
+hide #1 atoms; hide #1 cartoons; molmap /F* 6 gridSpacing 1.8; molmap /A* 6 gridSpacing 1.8; molmap /B* 6 gridSpacing 1.8; color #2 #2563EB; color #3 #14B8A6; color #4 #CBD5E1; set bgColor white; lighting soft; graphics silhouettes true width 1.2 depthJump 0.05; view
 ```
 
-To compare the **AI Champion Tripod (`ipTM = 0.80`)** vs **Cell 2019 Control (`ipTM = 0.71`, `2+1` split)** side-by-side colored by `pLDDT`:
+To reproduce the side-by-side **AI Champion (`V5_1_s5`) vs *Cell* 2019 Control (`V3_HelixExt16`)** comparison using exact AlphaFold discrete `pLDDT` thresholds (`<50` orange, `50–70` yellow, `70–90` cyan, `>=90` blue):
 
 ```text
-open structures/GCN4_V5_1_s5_champion_af3_model0.cif
-open structures/GCN4_V3_HelixExt16_ctrl_af3_model0.cif
-color bfactor palette alphafold
-tile
+open structures/GCN4_V5_1_s5_champion_af3_model0.pdb
+open structures/GCN4_V3_HelixExt16_ctrl_af3_model0.pdb
+matchmaker #2 to #1; tile; hide atoms; cartoon; color bfactor palette 0,#ff7d45:49.99,#ff7d45:50,#ffdb13:69.99,#ffdb13:70,#65cbf3:89.99,#65cbf3:90,#0053d6:100,#0053d6; set bgColor white; lighting soft; graphics silhouettes true width 1.2 depthJump 0.05; view
 ```
 
 ---
