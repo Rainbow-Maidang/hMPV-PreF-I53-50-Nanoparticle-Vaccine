@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 from Bio.PDB import MMCIFParser
 
-PROJ = "/data/wzt/projects/hmpv_i53_50_vaccine"
+PROJ = os.environ.get("HMPV_NP_PROJ", ".")
 ZIP_DIR = f"{PROJ}/05_af3_validation/gcn4_zips"
 FIG_DIR = f"{PROJ}/06_figures"
 OUT_CSV = f"{PROJ}/05_af3_validation/phase5_gcn4_af3_audit.csv"

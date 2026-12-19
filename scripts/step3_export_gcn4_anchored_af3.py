@@ -1,10 +1,11 @@
+import os
 import csv
 import json
 import re
 import numpy as np
 from Bio.PDB import PDBParser
 
-PROJ = "/data/wzt/projects/hmpv_i53_50_vaccine"
+PROJ = os.environ.get("HMPV_NP_PROJ", ".")
 V2_DIR = f"{PROJ}/03_linker_design/rfdiff_c3_tripod_v2"
 MPNN_WORK = f"{V2_DIR}/02_mpnn"
 REF_PDB = f"{V2_DIR}/junction_c3_fullI53A.pdb"

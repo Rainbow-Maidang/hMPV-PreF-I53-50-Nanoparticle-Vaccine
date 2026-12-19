@@ -3,7 +3,7 @@ import json
 import os
 import re
 
-PROJ = "/data/wzt/projects/hmpv_i53_50_vaccine"
+PROJ = os.environ.get("HMPV_NP_PROJ", ".")
 V2_DIR = f"{PROJ}/03_linker_design/rfdiff_c3_tripod_v2"
 MPNN_WORK = f"{V2_DIR}/02_mpnn"
 AF3_JSON = f"{PROJ}/05_af3_validation/af3_decoupled_collar_showdown.json"

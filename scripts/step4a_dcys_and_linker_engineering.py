@@ -5,7 +5,7 @@ import pyrosetta as pr
 from pyrosetta.toolbox import mutate_residue
 
 t0 = time.time()
-PROJ = "/data/wzt/projects/hmpv_i53_50_vaccine"
+PROJ = os.environ.get("HMPV_NP_PROJ", ".")
 OUT_DIR = f"{PROJ}/03_linker_design"
 I53A_PDB = f"{PROJ}/01_geometry_audit/I53_50A_trimer_template.pdb"
 META_JSON = f"{PROJ}/01_geometry_audit/i53_50_geometry.json"

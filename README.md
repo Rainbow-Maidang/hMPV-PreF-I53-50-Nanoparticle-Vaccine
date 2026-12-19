@@ -96,12 +96,39 @@ Full production sequences are available in [`results/FINAL_CHAMPION_hMPV_DSCavEs
 
 ---
 
+
+### Phase 5B Methodological Control: Atomic Proof of AF3 MSA-Driven Post-F Collapse (`15` Models)
+
+To rigorously justify why linker mechanics must be benchmarked via the viral-MSA-free **`GCN4-pII` Double-Anchored Collar Assay** rather than naive full-length Pre-F AF3 folding, we ran 3 full-length glycosylated controls (`3×F2 + 3×[DS-CavEs2_F1—Linker—I53-50A_C79A_C103A] + 9 core N-glycans`, `2,085` tokens, plus full-length `7SEM MPE8 Fab`, `2,529` tokens; 15 diffusion models total, see [`results/phase5b_full_length_af3_diagnostic.csv`](results/phase5b_full_length_af3_diagnostic.csv)):
+
+| Full-Length AF3 Job (`n=5` Models Each) | vs Pre-F (`5WB0`) | vs Post-F (`5L1X`) | `T127C–N153C` | `T365C–V463C` | `I53-50A C168–C206` | `F472` Tri-Side | Intact `I53-50A` Trimer (`<2.5 Å`) | Coaxial Tilt | `MPE8 Fab` `ipTM` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `full_dscaves2_backup_v5_7_s1_9gly` | `49.9–50.5 Å` | **`0.67–1.05 Å`** | `38.2–40.7 Å` | `117.8–118.7 Å` | **`1.72–1.95 Å`** | `22.2–22.7 Å` | 2/5 (1.84 Å) | `1.2–1.9°` | `—` |
+| `full_dscaves2_champion_v5_1_s5_9gly` | `50.1–50.2 Å` | **`0.70–1.06 Å`** | `38.3–39.1 Å` | `117.5–119.1 Å` | **`1.77–1.95 Å`** | `22.0–23.0 Å` | 1/5 (2.13 Å) | `1.0–2.5°` | `—` |
+| `full_dscaves2_champion_v5_1_s5_plus_mpe8_fab` | `50.0–50.3 Å` | **`0.62–1.30 Å`** | `38.3–40.8 Å` | `117.5–118.5 Å` | **`1.59–1.98 Å`** | `22.2–22.9 Å` | 0/5 (pulled by +8.2 Å) | `1.2–3.7°` | `0.10 (5/5 reject)` |
+
+- **Internal Control Proving Algorithm Bias**: Across all 15/15 models, AF3 cleanly preserved `I53-50A`'s native disulfide (`C168–C206 = 1.59–1.98 Å`), yet ripped apart the crystal-verified `DS-CavEs2` engineered disulfides (`T127C–N153C = 38.2–40.8 Å`, `T365C–V463C = 117.5–119.1 Å`) and collapsed all 15/15 models onto the thermodynamic-minimum Post-F 6-helix bundle (`5L1X CA RMSD = 0.62–1.30 Å`).
+- **Self-Consistent Biophysical Chain**: Post-F refolding destroys the Pre-F-specific Site III epitope (so `MPE8 Fab` accurately refuses binding at `ipTM = 0.10`, 5/5) and expands the `F472` stalk triangle from `14.3 Å` (Pre-F) to `22.0–23.0 Å` (`+8.2 Å`). This artificial `+8.2 Å` outward strain explains why the `I53-50A` trimer was pulled open in 4/5 seeds of `V5_1_s5` (`1/5` intact at `2.13 Å`) and 3/5 seeds of `V5_7_s1` (`2/5` intact at `1.84–1.89 Å`), while coaxial C3 alignment still stayed within `1.0°–2.5°` — making `V5_1_s5` and `V5_7_s1` a complementary primary/backup candidate pair.
+
+---
+
+
+### Environment & Portability
+
+```bash
+pip install -r requirements.txt
+export HMPV_NP_PROJ=/path/to/your/workspace   # defaults to current directory '.'
+```
+
+*(External engines: PyRosetta-4 for Phase 4A ΔCys scan, RFdiffusion for Phase 4B, ProteinMPNN/SolubleMPNN for Phase 4C, and AlphaFold Server for Phase 5.)*
+
 ## Repository Structure
 
 ```text
 hMPV-PreF-I53-50-Nanoparticle-Vaccine/
 ├── README.md
 ├── LICENSE
+├── requirements.txt                           # Lightweight Python deps (numpy, biopython, matplotlib)
 ├── figures/
 │   ├── hmpv_i53_50_pipeline_summary.png       # 4-panel Phase 2-5 publication summary (300 DPI)
 │   ├── phase5_gcn4_af3_showdown.png           # 3-panel Phase 5 fine-grained AF3 audit (300 DPI)
@@ -117,6 +144,7 @@ hMPV-PreF-I53-50-Nanoparticle-Vaccine/
 │   ├── v3_hub45_audit.csv                     # Phase 4B v3 (45aa, 0/8 FAIL) boundary ablation
 │   ├── v2_mpnn_candidates.csv                 # 32 C3-tied SolubleMPNN symmetric candidates
 │   ├── phase5_gcn4_af3_audit.csv              # 6-way 5-seed Double-Anchored AF3 audit
+│   ├── phase5b_full_length_af3_diagnostic.csv # 15-model full-length AF3 Post-F MSA bias control
 │   ├── FINAL_CHAMPION_hMPV_DSCavEs2_I53_50A.fasta
 │   └── final_champion_qc.json                 # Final construct developability certificate
 ├── scripts/                                   # Reproducible Python pipelines (Phases 1-5)

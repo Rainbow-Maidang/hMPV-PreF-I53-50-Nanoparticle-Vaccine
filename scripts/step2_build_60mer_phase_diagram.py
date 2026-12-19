@@ -3,7 +3,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 from Bio.PDB import MMCIFParser, PDBParser, PDBIO, MMCIFIO, Structure, Model, Chain
 
-PROJ = "/data/wzt/projects/hmpv_i53_50_vaccine"
+PROJ = os.environ.get("HMPV_NP_PROJ", ".")
 OUT_DIR = f"{PROJ}/02_60mer_scan"
 I53_CIF = f"{PROJ}/raw_pdbs/7SGE-assembly1.cif"
 PREF_PDB1 = f"{PROJ}/raw_pdbs/5WB0.pdb1"

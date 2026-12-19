@@ -9,7 +9,7 @@ import numpy as np
 from Bio.PDB import PDBParser, Superimposer
 from Bio.PDB.vectors import calc_dihedral
 
-PROJ = "/data/wzt/projects/hmpv_i53_50_vaccine"
+PROJ = os.environ.get("HMPV_NP_PROJ", ".")
 V2_DIR = f"{PROJ}/03_linker_design/rfdiff_c3_tripod_v2"
 V3_DIR = f"{PROJ}/03_linker_design/rfdiff_c3_hub45"
 REF_PDB = f"{V2_DIR}/junction_c3_fullI53A.pdb"

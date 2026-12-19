@@ -1,0 +1,10 @@
+# Core Python dependencies for geometry audit, analysis, and figure generation
+numpy>=1.24
+biopython>=1.81
+matplotlib>=3.7
+
+# Optional external structural design engines (install per upstream instructions):
+# - PyRosetta-4 (Phase 4A symmetric dCys ddG scan)
+# - RFdiffusion (Phase 4B C3 symmetric tripod diffusion)
+# - ProteinMPNN / SolubleMPNN (Phase 4C C3-tied sequence design)
+# - UCSF ChimeraX >= 1.6 (3D molecular visualization)

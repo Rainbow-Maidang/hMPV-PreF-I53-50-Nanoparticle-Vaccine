@@ -10,7 +10,7 @@ from Bio.PDB import PDBParser, Superimposer
 from Bio.PDB.vectors import calc_dihedral
 
 # 路径配置：读取 Phase 4B v2 输入锚点、Phase 2 最优全尺寸复合物与扩散输出的骨架
-PROJ = "/data/wzt/projects/hmpv_i53_50_vaccine"
+PROJ = os.environ.get("HMPV_NP_PROJ", ".")
 V2_DIR = f"{PROJ}/03_linker_design/rfdiff_c3_tripod_v2"
 REF_PDB = f"{V2_DIR}/junction_c3_fullI53A.pdb"
 OPT_PDB = f"{PROJ}/02_60mer_scan/PreF_on_I53_50A_optimal.pdb"
