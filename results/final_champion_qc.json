@@ -1,0 +1,36 @@
+{
+  "CHAMPION_V5_1_s5": {
+    "Linker20": "ENKKKTKILETLEKNKEKFE",
+    "F2_aa": 84,
+    "F1_Lnk_I53A_aa": 596,
+    "Protomer_kDa": 74.11,
+    "NP_60mer_MDa": 5.72,
+    "pI": 5.88,
+    "NetCharge_pH74": -4.8,
+    "Protomer_GRAVY": -0.068,
+    "Linker_GRAVY": -1.915,
+    "Total_Cys": 20,
+    "Free_Cys": 0,
+    "Disulfides_Intact": 10,
+    "Native_NGlycans": 3,
+    "Linker_Met": 0,
+    "Linker_Deam": 0
+  },
+  "BACKUP_V5_7_s1": {
+    "Linker20": "LKDKEKRRLEELGELSKTNE",
+    "F2_aa": 84,
+    "F1_Lnk_I53A_aa": 596,
+    "Protomer_kDa": 74.05,
+    "NP_60mer_MDa": 5.72,
+    "pI": 5.63,
+    "NetCharge_pH74": -6.8,
+    "Protomer_GRAVY": -0.064,
+    "Linker_GRAVY": -1.79,
+    "Total_Cys": 20,
+    "Free_Cys": 0,
+    "Disulfides_Intact": 10,
+    "Native_NGlycans": 3,
+    "Linker_Met": 0,
+    "Linker_Deam": 0
+  }
+}
