@@ -1,5 +1,9 @@
 # hMPV Pre-F × I53-50 60-mer Self-Assembling Nanoparticle Vaccine Design
 
+> 🌐 **Language**: **English** | [简体中文](README.zh-CN.md)  
+> 📂 **Computational Protein & Vaccine Design Portfolio (`Rainbow-Maidang`)**: [1. Thermostability Pipeline](https://github.com/Rainbow-Maidang/ProteinMPNN-Stability-Pipeline) · [2. Epitope Scaffold Design](https://github.com/Rainbow-Maidang/hMPV-Epitope-Scaffold-Design) · **3. 60-mer Nanoparticle Vaccine (Current)**
+
+
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
 [![PyRosetta](https://img.shields.io/badge/PyRosetta-4-orange.svg)](https://www.pyrosetta.org/)
 [![RFdiffusion](https://img.shields.io/badge/RFdiffusion-C3%20Symmetry-green.svg)](https://github.com/RosettaCommons/RFdiffusion)
