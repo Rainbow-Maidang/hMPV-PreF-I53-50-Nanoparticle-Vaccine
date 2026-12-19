@@ -18,7 +18,7 @@
 
 ## 三维结构封面展示
 
-| 完整 180 链 60 聚体纳米颗粒（`45.51 nm`，`dZ = 18 Å, dTheta = 30°`） | 双端锚定 AF3 盲测对比：AI 冠军三脚架（`V5_1_s5`, `ipTM=0.80`） vs *Cell* 2019 对照（`V3`, `ipTM=0.71`） |
+| 完整 180 链 60 聚体纳米颗粒（`45.51 nm`，`dZ = 18 Å, dTheta = 30°`） | 双端锚定 AF3 盲测对比：AI 设计三脚架（`V5_1_s5`, `ipTM=0.80`） vs *Cell* 2019 对照（`V3`, `ipTM=0.71`） |
 | :---: | :---: |
 | ![60-mer 纳米颗粒封面图](figures/chimerax_60mer_cover.png) | ![AI 刚性三脚架 vs 经典对照](figures/chimerax_v5_vs_v3_tripod.png) |
 | *20× hMPV Pre-F 三聚体（宝石蓝）、20× I53-50A（翡翠青）、12× I53-50B（珍珠银）；三大中和抗体全长 Fab 实现 60/60 满载零碰撞* | *AlphaFold 官方离散 pLDDT 着色：AI 冠军三脚架实现 0 黄 0 橙完整 C3 收敛，经典半刚性对照 V3 发生 2+1 拆裂（`68.4 Å`）与大片无序橙环* |
@@ -132,7 +132,7 @@ export HMPV_NP_PROJ=/path/to/your/workspace
 hide #1 atoms; hide #1 cartoons; molmap /F* 6 gridSpacing 1.8; molmap /A* 6 gridSpacing 1.8; molmap /B* 6 gridSpacing 1.8; color #2 #2563EB; color #3 #14B8A6; color #4 #CBD5E1; set bgColor white; lighting soft; graphics silhouettes true width 1.2 depthJump 0.05; view
 ```
 
-复现 **AI 冠军三脚架（`V5_1_s5`）vs *Cell* 2019 对照（`V3_HelixExt16`）** 官方离散 `pLDDT` 同框对比图：
+复现 **AI 设计三脚架（`V5_1_s5`）vs *Cell* 2019 对照（`V3_HelixExt16`）** 官方离散 `pLDDT` 同框对比图：
 
 ```text
 open structures/GCN4_V5_1_s5_champion_af3_model0.pdb
