@@ -150,4 +150,4 @@ matchmaker #2 to #1; tile; hide atoms; cartoon; color bfactor palette 0,#ff7d45:
 
 ## Author
 
-**Weng Zhitao (`Rainbow-Maidang`)** — M.S. Candidate, Computational Vaccine & Protein Design Portfolio.
+**Zuut (`Rainbow-Maidang`)** — M.S. Candidate, Computational Vaccine & Protein Design Portfolio.
