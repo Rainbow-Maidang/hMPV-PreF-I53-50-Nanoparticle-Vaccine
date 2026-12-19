@@ -115,4 +115,4 @@ matchmaker #2 to #1; tile; hide atoms; cartoon; color bfactor palette 0,#ff7d45:
 
 ## 作者
 
-**翁智涛（`Rainbow-Maidang`）** — 计算疫苗与从头蛋白质设计开源作品集。
+**Zuut（`Rainbow-Maidang`）** — 计算疫苗与从头蛋白质设计开源作品集。
